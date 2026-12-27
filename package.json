@@ -1,1 +1,1 @@
-{"name":"roamly-v2","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"start":"node --env-file-if-exists=.env server.js","test":"node --test test.js"}}
+{"name":"roamly-vercel","version":"2.1.1","private":true,"type":"module","engines":{"node":"24.x"},"scripts":{"build":"node build.mjs","test":"node --test test.js"}}
