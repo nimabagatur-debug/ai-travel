@@ -29,7 +29,7 @@ setup=f=>{
  form.oninput()
 }
 generate=async p=>{
- if(document.getElementById('engine').value==='local')return localGenerate(p)
+ if(document.getElementById('method')?.value==='local')return localGenerate(p)
  try{
  const visitor=localStorage.roamlyVisitor ||= crypto.randomUUID()
  const r=await fetch('/api/plan',{method:'POST',headers:{'Content-Type':'application/json','x-roamly-visitor':visitor},body:JSON.stringify({...p,mn}),signal:AbortSignal.timeout(61000)})
@@ -59,11 +59,11 @@ view=()=>{
  const d=p.days[j].map(s=>enc(s+', '+p.city))
  a.insertAdjacentHTML('beforeend',link('https://www.google.com/maps/dir/?api=1&origin='+d[0]+'&destination='+d.at(-1)+(d.length===3?'&waypoints='+d[1]:''),tr('Open day route','Маршрут харах'),'route'))
  })
- const q=enc(p.city),dates='&checkin='+p.start+'&checkout='+p.end+'&group_adults='+p.people
- content.querySelector('article').insertAdjacentHTML('beforebegin','<div class=tools><button onclick="printTrip()">PDF / '+tr('Print','Хэвлэх')+'</button><button onclick="shareTrip()">'+tr('Share','Хуваалцах')+'</button><button onclick="weather(this)">'+tr('Weather','Цаг агаар')+'</button></div><div id=weatherBox></div><details><summary>'+tr('Compare flights & stays','Нислэг, буудал харьцуулах')+'</summary><div class=tools>'+link('https://www.google.com/travel/flights?q='+enc('Flights to '+p.city+' on '+p.start+' returning '+p.end),'Google Flights')+link('https://www.skyscanner.net/','Skyscanner')+link('https://www.booking.com/searchresults.html?ss='+q+dates,'Booking.com')+link('https://www.google.com/travel/hotels/'+q,'Google Hotels')+'</div><small>'+tr('Confirm origin, dates, guests and prices on each provider.','Сайт бүрд явах хот, огноо, хүний тоо болон үнийг шалгана уу.')+'</small></details>')
+ const q=enc(p.city),dates=p.flex?'':'&checkin='+p.start+'&checkout='+p.end+'&group_adults='+p.people
+ content.querySelector('article').insertAdjacentHTML('beforebegin','<div class=tools><button onclick="printTrip()">PDF / '+tr('Print','Хэвлэх')+'</button><button onclick="shareTrip()">'+tr('Share','Хуваалцах')+'</button><button onclick="weather(this)">'+tr('Weather','Цаг агаар')+'</button></div><div id=weatherBox></div><details><summary>'+tr('Compare flights & stays','Нислэг, буудал харьцуулах')+'</summary><div class=tools>'+link('https://www.google.com/travel/flights?q='+enc('Flights to '+p.city+(p.flex?'':' on '+p.start+' returning '+p.end)),'Google Flights')+link('https://www.skyscanner.net/','Skyscanner')+link('https://www.booking.com/searchresults.html?ss='+q+dates,'Booking.com')+link('https://www.google.com/travel/hotels/'+q,'Google Hotels')+'</div><small>'+tr('Confirm origin, dates, guests and prices on each provider.','Сайт бүрд явах хот, огноо, хүний тоо болон үнийг шалгана уу.')+'</small></details>')
 }
 function printTrip(){
- const page=content.cloneNode(true);page.id='paper';page.querySelectorAll('details,button,.tools,.route').forEach(n=>n.remove())
+ const page=content.cloneNode(true);page.id='paper';page.querySelectorAll('details,button,.tools,.route,.atlas,.daybar').forEach(n=>n.remove())
  const h=document.createElement('h1');h.textContent=plan.city;page.prepend(h)
  document.body.append(page);box.close();window.print();page.remove();box.showModal()
 }
@@ -79,15 +79,15 @@ async function weather(btn){
 }
 async function shareTrip(){
  if(!confirm(tr('Anyone with this link can see dates, destination, party size, budget and stops. Continue?','Холбоос авсан хүн огноо, хот, хүний тоо, төсөв, маршрутыг харна. Үргэлжлүүлэх үү?')))return
- const {city,start,end,people,rate,pace,days}=plan
- const url=location.href.split('#')[0]+'#trip='+btoa(Array.from(new TextEncoder().encode(JSON.stringify({city,start,end,people,rate,pace,days})),x=>String.fromCharCode(x)).join(''))
+ const {city,start,end,people,rate,pace,days,flex}=plan
+ const url=location.href.split('#')[0]+'#trip='+btoa(Array.from(new TextEncoder().encode(JSON.stringify({city,start,end,people,rate,pace,days,flex})),x=>String.fromCharCode(x)).join(''))
  try{if(navigator.share)return await navigator.share({url});await navigator.clipboard.writeText(url);alert(tr('Link copied','Холбоос хуулагдлаа'))}catch(e){if(e.name!=='AbortError')prompt(tr('Copy link','Холбоос хуулах'),url)}
 }
 if(location.hash.startsWith('#trip=')){
  try{
  const hash=location.hash.slice(6);if(hash.length>90000)throw Error()
- const {city,start,end,people,rate,pace,days}=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(hash),x=>x.charCodeAt(0))))
+ const {city,start,end,people,rate,pace,days,flex}=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(hash),x=>x.charCodeAt(0))))
  if(typeof city!=='string'||city.length>75||![start,end].every(s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s))||!Array.isArray(days)||days.length<1||days.length>30||days.length!==1+(Date.parse(end)-Date.parse(start))/86400000||![2,3].includes(+pace)||!days.every(d=>Array.isArray(d)&&d.length===+pace&&d.every(s=>typeof s==='string'&&s.length<500))||!(+people>0&&+people<=50&&+rate>0&&+rate<=10000))throw Error()
- plan={city,start,end,people:+people,rate:+rate,pace:+pace,days,wish:'',id:Date.now(),mode:tr('Shared trip','Хуваалцсан аялал')};draft={city,start,end,people,rate,pace,wish:''};view()
+ plan={city,start,end,people:+people,rate:+rate,pace:+pace,flex:typeof flex==="string"?flex.slice(0,100):"",days,wish:'',id:Date.now(),mode:tr('Shared trip','Хуваалцсан аялал')};draft={city,start,end,people,rate,pace,wish:''};view()
  }catch{alert(tr('Invalid trip link','Холбоос буруу байна'))}
 }

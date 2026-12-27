@@ -1,0 +1,70 @@
+:root{--ink:#132e38;--pop:#ff653f;--violet:#6343d9}
+body{background:#fcfcfa;color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}
+.cover{background:linear-gradient(#06253980, #08253445 52%,#01293659),url(sea.jpg) center 57%/cover;position:relative;color:#fff;padding-bottom:95px}
+.cover header{height:83px;width:90%;max-width:1400px}
+.logo svg{color:#ff7352}.logo{font-size:30px}
+.cover nav button{color:white;text-shadow:0 1px 4px #0005;font-weight:500}
+.cover nav button:hover,#lang{background:#ffffff20;color:white}
+#lang{border:1px solid #ffffff75;border-radius:30px;padding:9px 14px}
+.hero{background:none;text-align:center;height:auto;padding:50px 0 32px}
+.hero h1{font:normal clamp(64px,7.1vw,112px)/1 Georgia,serif;letter-spacing:-.055em;margin:0;text-shadow:0 3px 32px #08233855}
+.hero i{color:#fff}.hero p{margin:16px auto 0;max-width:none;text-shadow:0 2px 7px #0007;font-size:18px}
+.cover .planner{width:min(790px,92%);padding:0;margin:0 auto;display:block;color:var(--ink);box-shadow:0 18px 48px #09282945;border-radius:24px}
+.entry,.filters{display:flex;align-items:center;gap:10px}
+.entry{padding:0 23px;height:74px}.entry svg{color:var(--pop);stroke-width:2}.entry input{margin:0;padding:10px 4px;border:0;outline:none;font-size:19px}.planner:focus-within{outline:3px solid #ffa389}
+.filters{padding:0 16px 15px;gap:8px}
+.cover .filters button:not(.primary){background:#f6f7f7;color:#334750;font-size:14px;padding:11px 14px!important;border-radius:30px;border:1px solid #e1e7e8;gap:7px;min-width:0;white-space:nowrap;font-weight:500}
+.filters span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.cover .filters button:hover:not(.primary){background:#e3edee}
+.filters svg{width:17px;height:17px;color:#54686f}
+.cover .filters .primary{margin-left:auto;border-radius:30px;background:#ee502e;padding:14px 23px!important;flex:none;gap:15px}
+.filters .primary span:last-child{font-size:23px;line-height:1}.cover .primary:hover{background:#c84020}
+.cover .fine{color:#fff;text-shadow:0 1px 5px #002730;margin-top:17px;font-size:13px}
+.cover .credit{bottom:24px;font-size:13px}.credit svg{width:15px}
+#ideas{margin:43px auto 64px;width:min(1240px,90%)}#ideas h2,.support h2{font:normal 40px Georgia;letter-spacing:-1.6px}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.card{height:clamp(240px,23vw,340px)}.card .open{font:normal 32px Georgia;letter-spacing:-1px}.card small{font:14px Arial;letter-spacing:.2px}.card .heart{padding:8px}.heart svg{width:18px;height:18px}
+dialog{padding:28px;box-shadow:0 20px 100px #04132655}
+dialog::backdrop{background:#071d2f99;backdrop-filter:blur(5px)}
+dialog>.row>button{border-radius:50%;background:#f2f4f6;width:36px;height:36px}
+dialog h2{font-size:28px}
+.chat{width:min(670px,95vw);background:linear-gradient(150deg,#f3efff,white 65%)}
+.chat .thread{display:grid;gap:13px;margin:26px 0}
+.chat .answer{justify-self:end;background:var(--violet);color:white;border-radius:18px 18px 4px 18px;text-align:left;overflow-wrap:anywhere;font-weight:500;max-width:88%}
+.chat .ask{display:flex;gap:10px;align-items:center;font-weight:600;line-height:1.5}
+.ask svg{color:var(--violet)}
+.chat .quick,.chat .summary{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chat .quick button,.summary button{border:1px solid #ded7f6;background:white;font-size:14px;text-align:left;justify-content:flex-start}
+.chat .quick button:hover,.summary button:hover{background:#f0ecff}
+.chat .primary{background:var(--violet);margin-top:14px}.chat input,.chat textarea,.chat select{border-radius:12px;padding:13px;width:100%;min-width:0}
+.chat .summary button{width:100%;justify-content:space-between;padding:13px}.summary strong{max-width:65%;text-align:right;overflow-wrap:anywhere}
+.chat .row>label{margin:10px 0}.chat #back{font-size:14px;color:var(--violet)}
+.results{width:min(1160px,96vw)}
+.results #content{display:grid;grid-template-columns:45% minmax(0,1fr);column-gap:25px}
+.results #content>*{grid-column:1;min-width:0}
+.results #content>.atlas{grid-column:2;grid-row:1/30;display:flex;flex-direction:column;gap:10px}
+.atlas iframe{width:100%;border:0;flex:1;border-radius:20px;min-height:420px;background:#e6f1f0}
+.atlas .row{justify-content:flex-start;flex-wrap:wrap}
+.atlas button,.daybar button{background:#f0f4fa;font-size:14px}
+.results button.active,#save{color:white;background:#225adb}
+.daybar{display:flex;overflow:auto;gap:6px;padding:12px 0}.daybar button{flex:none}
+.results article{padding:10px 0}.results article .row{padding:10px 0;border-bottom:1px solid #e9eef4}.results article a{color:#154693;text-decoration:none;font-weight:600}
+.results article button{font-size:13px;color:#526881}.results p{margin:7px 0}
+.results details{padding:10px 0;cursor:pointer}.results .tools button,.results .route{background:#edf3ff;color:#174997}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}.cover .filters button:not(.primary){padding:10px!important;font-size:13px}.results #content{display:block}.atlas iframe{min-height:300px}.atlas{margin:14px 0}.hero h1{font-size:68px}}
+@media(max-width:640px){
+.cover{padding-bottom:66px;background-position:56% center}.cover header{height:66px;width:94%}.logo{font-size:22px}#lang{padding:6px 9px}
+.hero{padding:50px 0 24px}.hero h1{font-size:clamp(44px,13vw,66px)}.hero p{font-size:15px;max-width:305px;margin-top:12px}
+.cover .planner{border-radius:20px}.entry{padding:0 14px;height:67px;gap:4px}.entry input{font-size:16px}
+.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 12px 12px;gap:7px}
+.cover .filters button:not(.primary),.cover .filters .primary{margin:0;width:100%;padding:11px 7px!important;font-size:12px;justify-content:center;gap:5px;height:43px}.cover .filters svg{width:15px}
+.cover .fine{font-size:12px;max-width:320px;line-height:1.55}
+.cover .credit{bottom:16px;font-size:12px}#ideas{margin-top:30px}#ideas h2,.support h2{font-size:29px}
+.cards{gap:12px;margin-top:17px}.card{height:211px;border-radius:15px}.card .open{font-size:23px;padding:15px}.card .heart{top:10px;right:10px;padding:7px}
+dialog{padding:18px}dialog h2{font-size:23px}.chat .row{gap:6px}.chat .row label input{padding:8px 3px}
+}
+@media print{#paper article[hidden]{display:block!important}}
+.chat .quick button.picked{background:#e0d7ff;color:#4324a3}
+.results #content article[hidden]{display:none}
+.results #content>.atlas{grid-row:1/span 13}
+.atlas button{text-align:left;overflow-wrap:anywhere}
+@media(max-width:900px){.results #content>.atlas{display:flex}}

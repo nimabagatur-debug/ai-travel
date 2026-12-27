@@ -1,10 +1,17 @@
 import {mkdir,copyFile,readFile} from 'node:fs/promises'
 import {Script} from 'node:vm'
-const files=['index.html','app.js','v2.js','v2.css','fuji.jpg','0.jpg','1.jpg','2.jpg']
+const files=['index.html','sea.jpg','hybrid.js','hybrid.css','contact.js','app.js','v2.js','v2.css','fuji.jpg','0.jpg','1.jpg','2.jpg']
 await mkdir('dist',{recursive:true})
 for(const file of files){
  const source='public/'+file
  if(file.endsWith('.js'))new Script(await readFile(source,'utf8'))
  await copyFile(source,'dist/'+file)
 }
-console.log('Ready: dist/index.html and seven static assets')
+console.log('Ready: dist/index.html and eleven static assets')
+import {writeFile} from 'node:fs/promises'
+const email=process.env.PLANNER_EMAIL?.trim()
+if(email){
+ if(!/^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email))throw Error('Invalid public PLANNER_EMAIL')
+ const code=await readFile('public/contact.js','utf8')
+ await writeFile('dist/contact.js',code.replace('planner@amaraya.example',email))
+}

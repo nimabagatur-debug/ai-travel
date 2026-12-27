@@ -9,4 +9,9 @@ dialog{width:min(620px,96vw);max-height:93dvh}
 #tripWarning{background:#fff2d8;padding:10px}
 @media(max-width:620px){nav button svg{display:none}.logo{font-size:20px}.logo svg{width:29px}nav button{font-size:12px;padding:5px}header{width:96%}#dest{max-width:104px}.hero p{line-height:1.25}.planner button{min-width:0}.planner button span{min-width:0}.planner{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{body>*:not(dialog),dialog button,.tools,.route,#tripWarning{display:none!important}dialog[open]{display:block;position:static;margin:0;padding:0;width:100%;max-width:none;max-height:none;overflow:visible}dialog::backdrop{background:none}article{break-inside:avoid}a{text-decoration:none;color:black}}
-#paper{display:none}@media print{body>#paper{display:block!important}#paper h1{font-size:32px;letter-spacing:0}}
+#paper{display:none}@media print{body>#paper{display:block!important}#paper h1{font-size:32px;letter-spacing:0}}.fine{text-align:center;font-size:14px;color:#506770;margin-top:20px}
+footer{background:#eef6f4;padding:38px 0;color:#184844}
+footer p{font-size:14px;max-width:780px}
+.support{padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid #c6dcd8}
+.support p{font-size:16px;max-width:600px}
+footer .row{flex-wrap:wrap}#mailRequest:disabled{cursor:not-allowed;opacity:.5}
