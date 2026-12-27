@@ -80,7 +80,7 @@ function ask(key){
  if(k==='when'){
  if(e.kind.value==='flex')Object.assign(info,flexible(+e.val.value,e.period.value.trim()))
  else{const start=e.start.value,end=e.end.value;if(!validRange(start,end))return alert(L('Choose 1–30 days in order.','1–30 хоногийн зөв огноо сонгоно уу.'));Object.assign(info,{start,end,when:start+' – '+end,flex:''})}
- }else{if(!e.val.value.trim()&&k!=='wish')return e.val.focus();info[k]=e.val.value.trim()||L('A mix of highlights','Онцлох газрууд')}
+ }else{if(!e.val.value.trim()&&k!=='wish')return e.val.focus();if(k==='city'&&info.options){delete info.options;info.raw=''};info[k]=e.val.value.trim()||L('A mix of highlights','Онцлох газрууд')}
  ask()
  }
  box.scrollTop=box.scrollHeight
@@ -100,7 +100,8 @@ function review(){
  selector.onchange=()=>{notice.textContent=(used?L('Daily plan used. Resets at midnight in Ulaanbaatar. ','Эрх 00:00-д шинэчлэгдэнэ. '):'')+(selector.value==='cloud'?L('Uses your daily plan. These details go to Anthropic.','Өдрийн эрх ашиглана. Мэдээллийг Anthropic руу илгээнэ.'):L('Local routes for '+cities.join(', ')+'. Other places use a general template.','Дотоод маршруттай хотууд: '+cities.join(', ')+'. Бусад хотод ерөнхий загвар ашиглана.'))}
  selector.onchange()
  btn.onclick=async()=>{
- const p={city:info.city,start:info.start,end:info.end,flex:info.flex||'',people:+info.people,rate:+info.rate,pace:+speed.value,wish:info.wish,description:info.raw||'',id:Date.now()}
+ const p={city:info.city,start:info.start,end:info.end,flex:info.flex||'',people:+info.people,rate:+info.rate,pace:+speed.value,wish:info.wish,description:info.raw||'',options:info.options,id:Date.now()}
+ if(p.city.split(' → ').length>duration)return alert(L('Allow at least one day per city.','Хот бүрд дор хаяж нэг өдөр сонгоно уу.'))
  draft={...p};btn.disabled=true;btn.textContent=L('Building your itinerary…','Төлөвлөж байна…')
  content.querySelectorAll('select,button').forEach(el=>el.disabled=true)
  const current=++turn
@@ -125,7 +126,7 @@ function decorate(){
  const pins=atlas.firstChild; pins.replaceChildren()
  plan.days[j].forEach((stop,i)=>{
  const b=document.createElement('button');b.textContent=(i+1)+' · '+stop
- b.onclick=()=>{[...pins.children].forEach(x=>x.classList.toggle('active',x===b));atlas.querySelector('iframe').src='https://www.google.com/maps?q='+encodeURIComponent(stop+', '+plan.city)+'&z=14&output=embed'}
+ b.onclick=()=>{[...pins.children].forEach(x=>x.classList.toggle('active',x===b));atlas.querySelector('iframe').src='https://www.google.com/maps?q='+encodeURIComponent(stop+(plan.city.includes(' → ')?'':', '+plan.city))+'&z=14&output=embed'}
  pins.append(b)
  })
  pins.firstChild.click()

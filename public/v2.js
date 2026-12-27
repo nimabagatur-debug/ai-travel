@@ -16,7 +16,7 @@ libraryView=b=>{oldLibrary(b);translate(box)}
 setup=f=>{
  previousSetup(f)
  const form=document.getElementById('form')
- form.querySelector('p').textContent=tr('Local routes cover eight destinations. Select Claude for worldwide planning. Maximum 30 days.','Дотоод хувилбарт 8 чиглэл бий. Бусад хотод Claude сонгоорой. Дээд хугацаа 30 хоног.')
+ form.querySelector('p').textContent=tr('Local routes cover 17 destinations. Select Claude for worldwide planning. Maximum 30 days.','Дотоод хувилбарт 8 чиглэл бий. Бусад хотод Claude сонгоорой. Дээд хугацаа 30 хоног.')
  const used=Number(localStorage.roamlyReset)>Date.now()/1000
  form.querySelector('button').insertAdjacentHTML('beforebegin','<label>'+tr('Planning mode','Төлөвлөх арга')+'<select id=engine><option value=cloud>Claude AI</option><option value=local>'+tr('Local routes · unlimited','Дотоод маршрут · хязгааргүй')+'</option></select></label><p id=allowance></p>')
  const engine=document.getElementById('engine')
@@ -36,7 +36,7 @@ generate=async p=>{
  const result=await r.json()
  if(r.ok&&result.reset)localStorage.roamlyReset=result.reset
  if(!r.ok)throw Error(String(r.status))
- p.days=result.days;p.mode='Claude AI'
+ if(result.selected)p.city=result.selected;p.days=result.days;p.mode='Claude AI'
  }catch(e){
  await localGenerate(p)
  p.warning=e.message==='429'?tr('Your daily AI plan is used or in progress. Local routes are unlimited. Next reset at midnight in Ulaanbaatar.','Өнөөдрийн AI эрх ашиглагдсан эсвэл төлөвлөгөө боловсруулж байна. Дотоод маршрут хязгааргүй. Эрх 00:00-д шинэчлэгдэнэ.'):tr('Claude unavailable. Check host settings or try again. Showing local results.','Claude ажиллахгүй байна. Серверийн тохиргоог шалгана уу. Дотоод хувилбарыг харуулав.')
@@ -56,7 +56,7 @@ view=()=>{
  }
  if(p.warning)content.insertAdjacentHTML('afterbegin','<p id=tripWarning>'+esc(p.warning)+'</p>')
  content.querySelectorAll('article').forEach((a,j)=>{
- const d=p.days[j].map(s=>enc(s+', '+p.city))
+ const d=p.days[j].map(s=>enc(s+(p.city.includes(' → ')?'':', '+p.city)))
  a.insertAdjacentHTML('beforeend',link('https://www.google.com/maps/dir/?api=1&origin='+d[0]+'&destination='+d.at(-1)+(d.length===3?'&waypoints='+d[1]:''),tr('Open day route','Маршрут харах'),'route'))
  })
  const q=enc(p.city),dates=p.flex?'':'&checkin='+p.start+'&checkout='+p.end+'&group_adults='+p.people
@@ -68,7 +68,7 @@ function printTrip(){
  document.body.append(page);box.close();window.print();page.remove();box.showModal()
 }
 async function weather(btn){
- const target=document.getElementById('weatherBox'),city=plan.city
+ const target=document.getElementById('weatherBox'),city=plan.city.split(' → ')[0]
  target.textContent=tr('Loading…','Уншиж байна…')
  try{
  const get=async u=>(await fetch(u,{signal:AbortSignal.timeout(9000)})).json()
@@ -87,7 +87,7 @@ if(location.hash.startsWith('#trip=')){
  try{
  const hash=location.hash.slice(6);if(hash.length>90000)throw Error()
  const {city,start,end,people,rate,pace,days,flex}=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(hash),x=>x.charCodeAt(0))))
- if(typeof city!=='string'||city.length>75||![start,end].every(s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s))||!Array.isArray(days)||days.length<1||days.length>30||days.length!==1+(Date.parse(end)-Date.parse(start))/86400000||![2,3].includes(+pace)||!days.every(d=>Array.isArray(d)&&d.length===+pace&&d.every(s=>typeof s==='string'&&s.length<500))||!(+people>0&&+people<=50&&+rate>0&&+rate<=10000))throw Error()
+ if(typeof city!=='string'||city.length>200||![start,end].every(s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s))||!Array.isArray(days)||days.length<1||days.length>30||days.length!==1+(Date.parse(end)-Date.parse(start))/86400000||![2,3].includes(+pace)||!days.every(d=>Array.isArray(d)&&d.length===+pace&&d.every(s=>typeof s==='string'&&s.length<500))||!(+people>0&&+people<=50&&+rate>0&&+rate<=10000))throw Error()
  plan={city,start,end,people:+people,rate:+rate,pace:+pace,flex:typeof flex==="string"?flex.slice(0,100):"",days,wish:'',id:Date.now(),mode:tr('Shared trip','Хуваалцсан аялал')};draft={city,start,end,people,rate,pace,wish:''};view()
  }catch{alert(tr('Invalid trip link','Холбоос буруу байна'))}
 }

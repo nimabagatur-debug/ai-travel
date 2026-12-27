@@ -2,7 +2,7 @@
 const email='planner@amaraya.example'
 const demo=email.toLowerCase().endsWith('.example')
 const label=tr('Contact a travel planner','Аяллын зөвлөхтэй холбогдох')
-const services=[tr('Detailed itinerary','Дэлгэрэнгүй хөтөлбөр'),tr('Booking assistance','Захиалгын тусламж'),tr('Itinerary and booking assistance','Хөтөлбөр болон захиалгын тусламж')]
+const services=[tr('eSIM inquiry','eSIM хүсэлт'),tr('Detailed itinerary','Дэлгэрэнгүй хөтөлбөр'),tr('Booking assistance','Захиалгын тусламж'),tr('Itinerary and booking assistance','Хөтөлбөр болон захиалгын тусламж')]
 document.querySelector('.planner').insertAdjacentHTML('afterend','<section class="fine">'+tr('One free AI trip per browser each day · No sign-up required','Өдөр бүр нэг хөтөч дээр нэг AI аялал үнэгүй · Бүртгэл шаардлагагүй')+'</section>')
 document.body.insertAdjacentHTML('beforeend',`
 <footer><section><div class="support row"><div><h2>${tr('Want help with the details?','Аяллаа илүү нарийн төлөвлөмөөр байна уу?')}</h2>
@@ -19,7 +19,7 @@ document.body.insertAdjacentHTML('beforeend',`
 <div class=tools><button id=copyRequest>${tr('Copy request','Хүсэлт хуулах')}</button><button id=mailRequest ${demo?'disabled':''}>${tr('Open email app','Имэйл апп нээх')} ↗</button></div><small role=status id=copyStatus></small></dialog>`)
 const el=id=>document.getElementById(id)
 function open(p){
- el('service').selectedIndex=0
+ el('service').selectedIndex=1
  el('brief').value=[p.city,p.flex||[p.start,p.end].filter(Boolean).join(' – '),p.people?p.people+tr(' traveler(s)',' хүн'):'',p.days?'USD '+p.rate*p.people*p.days.length:''].filter(Boolean).join(' · ')
  el('extra').value=''
  el('copyStatus').textContent=''
